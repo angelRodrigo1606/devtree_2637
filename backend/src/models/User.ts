@@ -1,4 +1,4 @@
-import mongoose, {Document, Schema} from 'mongoose'
+import mongoose, { Schema, Document } from 'mongoose'
 
 export interface IUser extends Document {
     handle: string
@@ -6,10 +6,11 @@ export interface IUser extends Document {
     email: string
     password: string
     description: string
+    image: string
+    links: string
 }
 
 const userSchema = new Schema({
-    //Atributos del usuario
     handle: {
         type: String,
         required: true,
@@ -19,8 +20,8 @@ const userSchema = new Schema({
     },
     name: {
         type: String,
-        required : true,
-        trim: true //es una función que quita espacios en blanco
+        required: true,
+        trim: true
     },
     email: {
         type: String,
@@ -36,10 +37,17 @@ const userSchema = new Schema({
     },
     description: {
         type: String,
-        default: '',
+        default: ''
+    },
+    image: {
+        type: String,
+        default: ''
+    },
+    links: {
+        type: String,
+        default: '[]'
     }
 })
 
-//Crear el modelo
-const UserModel = mongoose.model<IUser>('User', userSchema)
-export default UserModel
+const User = mongoose.model<IUser>('User', userSchema)
+export default User

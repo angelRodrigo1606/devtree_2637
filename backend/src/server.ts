@@ -1,22 +1,20 @@
-//const express = require('express') CommonJS
-import express from 'express' //Modules
+import express from 'express' 
 import cors from 'cors'
 import 'dotenv/config'
 import router from './router'
-import {connectDB} from './config/db'
+import { connectDB } from './config/db'
 import { corsConfig } from './config/cors'
-
-//instancia del servidor
-const app = express()
 
 connectDB()
 
-//Leer datos del formulario
-app.use(express.json()) //queremos habilitar la lectura de datos con el express.json
+const app = express()
 
-//Cors: Middleware global
+// Cors
 app.use(cors(corsConfig))
 
-app.use('/', router) //cada que hay una petición a la URL principal se ejecuta a router
+// Leer datos de formularios
+app.use(express.json())
+
+app.use('/', router)
 
 export default app
